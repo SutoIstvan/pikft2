@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import ReminderAnimation from "@/components/shadcn-space/radix/blocks/bento-grid-01/ReminderAnimation";
 import AnimatedUiBlock from "@/components/shadcn-space/radix/blocks/bento-grid-01/AnimatedUiBlock";
+import { Link } from "@inertiajs/react";
 import { motion } from "motion/react";
 
 const Bentogrid = () => {
@@ -36,9 +37,9 @@ const Bentogrid = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.8, delay: 0.1, ease: "easeInOut" }}
-              className="lg:col-span-4 col-span-12 overflow-hidden"
+              className="lg:col-span-4 col-span-12"
             >
-              <div className="rounded-xl border border-border h-full transition-all duration-300 hover:border-border/80 hover:shadow-md">
+              <Link href="/services/access-control-systems" className="block group cursor-pointer rounded-xl border border-border h-full overflow-hidden transition-all duration-300 hover:border-border/80 hover:shadow-md">
                 <div className="bg-muted rounded-t-xl py-8 px-9 relative">
                   <ReminderAnimation />
                 </div>
@@ -50,7 +51,7 @@ const Bentogrid = () => {
                     Elektronikus beléptető rendszerek telepítése és karbantartása.
                   </p>
                 </div>
-              </div>
+              </Link>
             </motion.div>
 
             {/* Card 2 */}
@@ -59,9 +60,9 @@ const Bentogrid = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.8, delay: 0.2, ease: "easeInOut" }}
-              className="lg:col-span-8 col-span-12 overflow-hidden"
+              className="lg:col-span-8 col-span-12"
             >
-              <div className="rounded-xl border border-border h-full transition-all duration-300 hover:border-border/80 hover:shadow-md">
+              <Link href="/services/web-development" className="block group cursor-pointer rounded-xl border border-border h-full overflow-hidden transition-all duration-300 hover:border-border/80 hover:shadow-md">
                 <div className="bg-muted rounded-t-xl py-7 lg:px-30 px-6 relative">
                   <AnimatedUiBlock />
                 </div>
@@ -73,7 +74,7 @@ const Bentogrid = () => {
                     Egyedi webes alkalmazások, webáruházak és digitális megoldások fejlesztése. Mobilra optimalizált, gyors és biztonságos rendszerek.
                   </p>
                 </div>
-              </div>
+              </Link>
             </motion.div>
 
             {/* Card 3 */}
@@ -82,9 +83,9 @@ const Bentogrid = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.8, delay: 0.1, ease: "easeInOut" }}
-              className="lg:col-span-4 col-span-12 overflow-hidden"
+              className="lg:col-span-4 col-span-12"
             >
-              <div className="rounded-xl border border-border h-full flex flex-col transition-all duration-300 hover:border-border/80 hover:shadow-md">
+              <Link href="/services/server-maintenance" className="group cursor-pointer rounded-xl border border-border h-full overflow-hidden flex flex-col transition-all duration-300 hover:border-border/80 hover:shadow-md">
                 <div className="p-8 bg-muted rounded-t-xl flex-1 flex items-center justify-center">
                   <img
                     src="/services/szerver_uzemeltetes.png"
@@ -105,7 +106,7 @@ const Bentogrid = () => {
                     Szerverek és kliensek menedzsmentje, rendszergazdai feladatok.
                   </p>
                 </div>
-              </div>
+              </Link>
             </motion.div>
 
             {/* Card 4 */}
@@ -114,9 +115,9 @@ const Bentogrid = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.8, delay: 0.2, ease: "easeInOut" }}
-              className="lg:col-span-4 col-span-12 overflow-hidden"
+              className="lg:col-span-4 col-span-12"
             >
-              <div className="rounded-xl border border-border h-full flex flex-col transition-all duration-300 hover:border-border/80 hover:shadow-md">
+              <Link href="/services/surveillance-systems" className="group cursor-pointer rounded-xl border border-border h-full overflow-hidden flex flex-col transition-all duration-300 hover:border-border/80 hover:shadow-md">
                 <div className="p-8 bg-muted rounded-t-xl flex-1 flex items-center justify-center">
                   <img
                     src="/services/videomegfigyelo_rendszerek.png"
@@ -137,7 +138,7 @@ const Bentogrid = () => {
                     Biztonsági kamerák telepítése, távfelügyeleti rendszerek kialakítása.
                   </p>
                 </div>
-              </div>
+              </Link>
             </motion.div>
 
             {/* Card 5 */}
@@ -146,9 +147,9 @@ const Bentogrid = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.8, delay: 0.3, ease: "easeInOut" }}
-              className="lg:col-span-4 col-span-12 overflow-hidden"
+              className="lg:col-span-4 col-span-12"
             >
-              <div className="rounded-xl border border-border h-full flex flex-col transition-all duration-300 hover:border-border/80 hover:shadow-md">
+              <Link href="/services/network-infrastructure" className="group cursor-pointer rounded-xl border border-border h-full overflow-hidden flex flex-col transition-all duration-300 hover:border-border/80 hover:shadow-md">
                 <div className="p-8 bg-muted rounded-t-xl flex-1 flex items-center justify-center relative">
                   <img
                     src="/services/gyengearamu_halozatok.png"
@@ -169,7 +170,7 @@ const Bentogrid = () => {
                     Hálózattervezés és telepítés, kábelezés, kapcsolók és routerek konfigurálása.
                   </p>
                 </div>
-              </div>
+              </Link>
             </motion.div>
           </div>
         </div>

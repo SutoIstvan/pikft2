@@ -1,23 +1,7 @@
 import HeroSection from "@/components/shadcn-space/radix/blocks/hero-01/hero";
 import BrandSlider, { BrandList } from "@/components/shadcn-space/radix/blocks/hero-01/brand-slider";
-import type { AvatarList } from "@/components/shadcn-space/radix/blocks/hero-01/hero";
 
 export default function AgencyHeroSection() {
-  const avatarList: AvatarList[] = [
-    {
-      image: "https://images.shadcnspace.com/assets/profiles/user-1.jpg",
-    },
-    {
-      image: "https://images.shadcnspace.com/assets/profiles/user-2.jpg",
-    },
-    {
-      image: "https://images.shadcnspace.com/assets/profiles/user-3.jpg",
-    },
-    {
-      image: "https://images.shadcnspace.com/assets/profiles/user-5.jpg",
-    },
-  ];
-
   const brandList: BrandList[] = [
     {
       image: "/brand/mvp_2.png",
@@ -48,10 +32,10 @@ export default function AgencyHeroSection() {
 
   return (
     <div className="relative isolate overflow-hidden">
-      <main className="relative">
-        <HeroSection avatarList={avatarList} />
+      <div className="relative">
+        <HeroSection />
         <BrandSlider brandList={brandList} />
-      </main>
+      </div>
     </div>
   );
 }

@@ -2,20 +2,81 @@
 
 import { Button } from "@/components/ui/button";
 import { motion } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Award, Code2, type LucideIcon } from "lucide-react";
+import { Icon as Iconify } from "@iconify/react";
 import { Link, usePage } from "@inertiajs/react";
 import { toUrl } from "@/lib/utils";
 import { dashboard, register } from "@/routes";
 
-export type AvatarList = {
-  image: string;
+type FloatingIcon = {
+  label: string;
+  /** Tailwind classes positioning the floating icon over the image */
+  position: string;
+  /** Image file (rendered without the badge) */
+  src?: string;
+  /** Lucide icon rendered in a round badge */
+  icon?: LucideIcon;
+  /** Iconify icon name (e.g. "logos:react") rendered in a round badge */
+  iconify?: string;
+  /** Tailwind size classes (image size, or badge size for icon/iconify) */
+  size?: string;
+  float?: number[];
+  floatDelay?: number;
 };
 
-type HeroSectionProps = {
-  avatarList: AvatarList[];
+type HeroImageProps = {
+  src: string;
+  alt: string;
+  icons: FloatingIcon[];
+  enterDelay?: number;
+  className?: string;
+  imgClassName?: string;
 };
 
-function HeroSection({ avatarList }: HeroSectionProps) {
+const badgeClass =
+  "flex items-center justify-center rounded-full bg-background/70 text-[#0d6efd] border border-border";
+
+function FloatingIconView({ label, src, icon: LIcon, iconify, size }: FloatingIcon) {
+  if (src) {
+    return <img src={src} alt={label} className={`${size ?? "lg:size-16 size-12"} object-contain drop-shadow-lg`} />;
+  }
+  if (!iconify && !LIcon) return null;
+  return (
+    <span aria-label={label} className={`${size ?? "lg:size-14 size-11"} ${badgeClass}`}>
+      {iconify ? <Iconify icon={iconify} className="size-1/2" /> : LIcon && <LIcon className="size-1/2" />}
+    </span>
+  );
+}
+
+// Static image with floating icon badges (same motion as the web-development bento card)
+function HeroImage({ src, alt, icons, enterDelay = 0, className = "", imgClassName = "" }: HeroImageProps) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, delay: enterDelay, ease: "easeInOut" }}
+      className={`relative ${className}`}
+    >
+      <img
+        src={src}
+        alt={alt}
+        className={`w-full h-auto rounded-2xl shadow-lg shadow-black/5 ${imgClassName}`}
+      />
+      {icons.map((item) => (
+        <motion.div
+          key={item.label}
+          className={`absolute z-10 ${item.position}`}
+          animate={{ y: item.float ?? [-6, 6, -6] }}
+          transition={{ duration: 3, ease: "easeInOut", repeat: Infinity, delay: item.floatDelay ?? 0 }}
+        >
+          <FloatingIconView {...item} />
+        </motion.div>
+      ))}
+    </motion.div>
+  );
+}
+
+function HeroSection() {
   const { auth } = usePage().props;
 
   return (
@@ -63,52 +124,97 @@ function HeroSection({ avatarList }: HeroSectionProps) {
                       </span>
                     </Link>
                   </Button>
-                  <div className="flex items-center sm:gap-4 gap-3">
-                    <ul className="avatar flex flex-row items-center">
-                      {avatarList.map((avatar, index) => (
-                        <li key={index} className="-mr-2 z-1 avatar-hover:ml-2">
-                          <img
-                            src={avatar.image}
-                            alt="Avatar"
-                            width={38}
-                            height={38}
-                            className="rounded-full border-2 border-white object-cover"
-                          />
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="gap-1 flex flex-col items-start">
-                      <div className="flex gap-1">
-                        {Array.from({ length: 5 }).map((_, index) => (
-                          <img
-                            key={index}
-                            src="https://images.shadcnspace.com/assets/svgs/icon-star.svg"
-                            alt="star"
-                            className="h-4 w-4"
-                          />
-                        ))}
-                      </div>
-                      <p className="text-xs sm:text-sm font-normal text-muted-foreground">
-                        100+ ügyfél bízik bennünk
-                      </p>
+                  <div className="flex items-center gap-3">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#0d6efd]/10 text-[#0d6efd]">
+                      <Award className="size-6" />
+                    </span>
+                    <div className="flex flex-col items-start leading-tight">
+                      <span className="text-lg font-semibold text-foreground">
+                        20+ év szakmai tapasztalat
+                      </span>
+                      <span className="text-xs sm:text-sm font-normal text-muted-foreground">
+                        vállalati IT megoldásokban
+                      </span>
                     </div>
                   </div>
                 </motion.div>
               </div>
 
-              {/* Right Column: Image */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 1, delay: 0.15, ease: "easeInOut" }}
-                className="relative flex items-center justify-center w-full"
-              >
-                <img
-                  src="/szerverek_webfejlesztes_beleptetes_2.png"
-                  alt="Szerverek, webfejlesztés, beléptetés - Paksi Informatika"
-                  className="w-full h-auto max-h-[500px] object-contain opacity-85"
+              {/* Right Column: Image collage (floating like services/web-development card) */}
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 w-full max-w-xl mx-auto lg:max-w-none">
+                <div className="flex flex-col gap-3 sm:gap-4">
+                  <HeroImage
+                    src="/images/hero/pikft-1.png"
+                    alt="Szerverüzemeltetés és felhő megoldások - Paksi Informatika"
+                    enterDelay={0.15}
+                    className="z-20"
+                    icons={[
+                      {
+                        label: "Szerverüzemeltetés",
+                        src: "/images/hero/pikft-1-ico.png",
+                        position: "bottom-5 right-4",
+                        float: [-6, 6, -6],
+                      },
+                    ]}
+                  />
+                  <HeroImage
+                    src="/images/hero/pikft-3.png"
+                    alt="Webfejlesztés - Paksi Informatika"
+                    enterDelay={0.35}
+                    icons={[
+                      {
+                        label: "Laravel",
+                        iconify: "logos:laravel",
+                        size: "lg:size-10 size-8",
+                        position: "top-5 left-[8%]",
+                        float: [-6, 6, -6],
+                        floatDelay: 1,
+                      },
+                      {
+                        label: "Webfejlesztés",
+                        icon: Code2,
+                        size: "lg:size-10 size-8",
+                        position: "top-4 left-[32%]",
+                        float: [6, -6, 6],
+                        floatDelay: 0.6,
+                      },
+                      {
+                        label: "React",
+                        iconify: "logos:react",
+                        size: "lg:size-10 size-8",
+                        position: "top-4 right-[32%]",
+                        float: [-6, 6, -6],
+                        floatDelay: 0.3,
+                      },
+                      {
+                        label: "Tailwind CSS",
+                        iconify: "logos:tailwindcss-icon",
+                        size: "lg:size-10 size-8",
+                        position: "top-4 right-[8%]",
+                        float: [6, -6, 6],
+                        floatDelay: 0.9,
+                      },
+                    ]}
+                  />
+                </div>
+                <HeroImage
+                  src="/images/hero/pikft-2.png"
+                  alt="Beléptető rendszerek - Paksi Informatika"
+                  enterDelay={0.25}
+                  className="h-full"
+                  imgClassName="h-full object-cover"
+                  icons={[
+                    {
+                      label: "Beléptető rendszerek",
+                      src: "/images/hero/pikft-2-ico.png",
+                      size: "lg:size-28 size-20",
+                      position: "inset-0 m-auto size-fit",
+                      float: [11, -11, 11],
+                      floatDelay: 0.5,
+                    },
+                  ]}
                 />
-              </motion.div>
+              </div>
             </div>
           </div>
         </div>
