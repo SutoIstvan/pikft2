@@ -8,7 +8,7 @@ import {
     Search,
     ShoppingCart,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import {
     accepts,
@@ -76,6 +76,9 @@ type PageProps = {
 
 const selectClass =
     'border-input flex h-9 w-full rounded-md border bg-background px-3 py-1 text-base shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 md:text-sm dark:bg-input/30';
+
+/** Below the fixed navbar; matches the list's scroll-mt-24. */
+const LIST_OFFSET = 96;
 
 const faq = [
     {
@@ -158,6 +161,31 @@ export default function DimopEszkozbeszerzes({
         values: FacetSelection;
     }>({ category, values: {} });
     const selected = selection.category === category ? selection.values : {};
+
+    // After a filter change, bring the start of the (shorter) list back into view
+    // when the user has already scrolled past it, e.g. at the end of the list.
+    const listRef = useRef<HTMLDivElement>(null);
+    const revealPending = useRef(false);
+    const revealList = () => {
+        revealPending.current = true;
+    };
+
+    useEffect(() => {
+        if (!revealPending.current) return;
+
+        revealPending.current = false;
+        const el = listRef.current;
+
+        if (!el || el.getBoundingClientRect().top >= LIST_OFFSET) return;
+
+        el.scrollIntoView({
+            block: 'start',
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)')
+                .matches
+                ? 'auto'
+                : 'smooth',
+        });
+    });
 
     // Browser storage is only read after hydration (the page is server-rendered).
     useEffect(() => {
@@ -251,12 +279,19 @@ export default function DimopEszkozbeszerzes({
         else delete values[key];
 
         setSelection({ category, values });
+        revealList();
+    };
+
+    const clearFacets = () => {
+        setSelection({ category, values: {} });
+        revealList();
     };
 
     const resetFilters = () => {
         setSelection({ category, values: {} });
         setQuery('');
         setBudget('all');
+        revealList();
     };
 
     const addToCart = (p: DimopProduct, qty: number) => {
@@ -520,11 +555,12 @@ export default function DimopEszkozbeszerzes({
                                 <select
                                     className={cn(selectClass, 'sm:w-44')}
                                     value={budget}
-                                    onChange={(e) =>
+                                    onChange={(e) => {
                                         setBudget(
                                             e.target.value as BudgetFilter,
-                                        )
-                                    }
+                                        );
+                                        revealList();
+                                    }}
                                 >
                                     <option value="all">Minden termék</option>
                                     <option value="within">
@@ -588,13 +624,14 @@ export default function DimopEszkozbeszerzes({
                             groups={facetGroups}
                             hasSelection={Object.keys(selected).length > 0}
                             onToggle={toggleFacet}
-                            onClear={() =>
-                                setSelection({ category, values: {} })
-                            }
+                            onClear={clearFacets}
                             className="lg:sticky lg:top-24 lg:row-span-2 xl:row-span-1"
                         />
 
-                        <div className="flex min-w-0 flex-col gap-4">
+                        <div
+                            ref={listRef}
+                            className="flex min-w-0 scroll-mt-24 flex-col gap-4"
+                        >
                             <div className="flex flex-wrap items-center justify-between gap-3">
                                 <h2 className="text-2xl font-medium">
                                     {category}{' '}
@@ -609,9 +646,10 @@ export default function DimopEszkozbeszerzes({
                                     className={cn(selectClass, 'w-auto')}
                                     value={sort}
                                     aria-label="Rendezés"
-                                    onChange={(e) =>
-                                        setSort(e.target.value as SortOrder)
-                                    }
+                                    onChange={(e) => {
+                                        setSort(e.target.value as SortOrder);
+                                        revealList();
+                                    }}
                                 >
                                     <option value="asc">
                                         Ár szerint növekvő
