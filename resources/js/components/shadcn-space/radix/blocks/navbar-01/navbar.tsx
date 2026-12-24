@@ -66,6 +66,13 @@ const CollaborateButton = ({
     </Button>
 );
 
+/**
+ * Active desktop menu item: a grey pill, darker than the menu background. Hover, focus
+ * (the clicked link keeps focus) and an open dropdown must not reset it to the base colour.
+ */
+const activeItemClass =
+    'bg-foreground/10 text-foreground hover:bg-foreground/10 hover:text-foreground focus:bg-foreground/10 focus:text-foreground data-[state=open]:bg-foreground/10 data-[state=open]:text-foreground';
+
 export default function Navbar({
     navigationData = defaultNavigationData,
     className,
@@ -151,7 +158,7 @@ export default function Navbar({
                                                 className={cn(
                                                     'h-auto cursor-pointer rounded-full border-none bg-transparent px-2 py-2 text-sm font-medium tracking-normal text-muted-foreground shadow-none transition outline-none hover:bg-background hover:text-foreground hover:shadow-xs hover:outline-border focus:bg-background focus-visible:ring-0 data-[state=open]:bg-background data-[state=open]:text-foreground lg:px-4',
                                                     isActive(navItem)
-                                                        ? 'bg-background text-foreground'
+                                                        ? activeItemClass
                                                         : '',
                                                 )}
                                             >
@@ -207,7 +214,7 @@ export default function Navbar({
                                                 className={cn(
                                                     'rounded-full px-2 py-2 text-sm font-medium tracking-normal text-muted-foreground outline outline-transparent transition hover:bg-background hover:text-foreground hover:shadow-xs hover:outline-border lg:px-4',
                                                     isActive(navItem)
-                                                        ? 'bg-background text-foreground'
+                                                        ? activeItemClass
                                                         : '',
                                                 )}
                                             >
