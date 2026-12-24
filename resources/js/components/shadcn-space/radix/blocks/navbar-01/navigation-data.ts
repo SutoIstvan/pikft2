@@ -20,8 +20,8 @@ export const defaultNavigationData: NavigationSection[] = [
         href: '/',
     },
     {
-        title: 'DIMOP Plusz 1.2.6/C',
-        href: '/dimop-jelentkezes-gyorsitasa',
+        title: 'DIMOP Plusz 1.2.6',
+        href: '/dimop-plusz-eszkozbeszerzes',
     },
     {
         title: 'OKM Business',

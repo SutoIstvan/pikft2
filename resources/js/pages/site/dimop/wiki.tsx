@@ -178,7 +178,7 @@ export default function DimopWiki() {
                 title="Kérdése van a pályázattal kapcsolatban?"
                 description="Segítünk kiválasztani a vállalkozása számára legmegfelelőbb fejlesztési célokat."
                 buttonLabel="Jelentkezés a pályázatra"
-                buttonHref="/dimop-jelentkezes-gyorsitasa"
+                buttonHref="/dimop-plusz-eszkozbeszerzes"
             />
         </>
     );

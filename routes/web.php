@@ -19,7 +19,8 @@ Route::inertia('/gdpr', 'site/gdpr')->name('gdpr');
 
 // DIMOP Plusz / OKM Business
 Route::inertia('/okm-business', 'site/okm-business')->name('dimop');
-Route::inertia('/dimop-jelentkezes-gyorsitasa', 'site/dimop/jelentkezes')->name('dimop-jelentkezes-gyorsitasa');
+// DIMOP Plusz eszközbeszerzés catalog (ported from pibt). It also redirects /dimop-jelentkezes-gyorsitasa.
+require __DIR__.'/dimop-catalog.php';
 Route::inertia('/dimop-plusz-1-2-6-b-palyazati-lehetosegek-vallalkozasoknak', 'site/dimop/plusz')->name('dimopplusz');
 Route::inertia('/dimop-plusz-1-2-6-b-palyazat-gyakran-ismert-kerdesek', 'site/dimop/gyik')->name('dimoppluszgyik');
 Route::inertia('/mali', 'site/dimop/mali')->name('dimopplusz2');

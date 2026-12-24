@@ -14,6 +14,9 @@
         'Noto Color Emoji';
     --font-serif: 'Instrument Serif', Georgia, serif;
 
+    /* Wide screens with room for a sidebar outside the page width (DIMOP catalog cart). */
+    --breakpoint-3xl: 112.5rem;
+
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
     --radius-sm: calc(var(--radius) - 4px);

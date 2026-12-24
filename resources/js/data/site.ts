@@ -24,7 +24,7 @@ export const serviceLinks = [
 ];
 
 export const pageLinks = [
-    { title: 'DIMOP Plusz 1.2.6/C', href: '/dimop-jelentkezes-gyorsitasa' },
+    { title: 'DIMOP Plusz 1.2.6', href: '/dimop-plusz-eszkozbeszerzes' },
     { title: 'OKM Business', href: '/okm-business' },
     { title: 'Ügyfeleink', href: '/references' },
     { title: 'Kapcsolat', href: '/contacts' },

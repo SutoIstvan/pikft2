@@ -186,7 +186,7 @@ export default function DimopGyik() {
                 title="Nem találtad a választ?"
                 description="Írj nekünk, és segítünk a DIMOP Plusz pályázat minden lépésében."
                 buttonLabel="Jelentkezés a pályázatra"
-                buttonHref="/dimop-jelentkezes-gyorsitasa"
+                buttonHref="/dimop-plusz-eszkozbeszerzes"
             />
         </>
     );
